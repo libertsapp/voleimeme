@@ -2890,6 +2890,28 @@
   .resumo-bloco small{font-size:11px;line-height:1.3;color:var(--muted);}
   .resumo-bloco.tom-alerta b{color:var(--danger);}
   .resumo-bloco.tom-ok b{color:#3fbf74;}
+  /* 🎨 TESTE só no Saint Louiz (v27.9): cada quadro do Início com o degradê na cor do seu assunto, e a tela mais enxuta
+     (3 atalhos + "mais", reações só as usadas + "reagir", mural abre com 2 cartões). Não existe no Terça. */
+  .mural-post, .resumo-bloco{--tom:var(--cor, var(--accent));}
+  .mural-post[data-tipo="campeao"], .mural-post[data-tipo="titulos"], .mural-post[data-tipo="recorde"]{--tom:#f5c542;}
+  .mural-post[data-tipo="craque"], .mural-post[data-tipo="lances"]{--tom:#39ff9e;}
+  .mural-post[data-tipo="rival"]{--tom:#ff6b5e;}
+  .mural-post[data-tipo="jogos"], .mural-post[data-tipo="enquete"], .mural-post.mural-palpite{--tom:#a24bff;}
+  .mural-post[data-tipo="aniversario"]{--tom:#ff7ac8;}
+  .mural-post[data-tipo="foto"], .mural-post[data-tipo="estreia"]{--tom:#7cc4ff;}
+  /* cores sólidas e chapadas (sem transparência e sem degradê): a cor do assunto misturada com o fundo do app */
+  .mural-post{background:color-mix(in srgb, var(--tom) 22%, var(--court-navy-2));
+    border-color:color-mix(in srgb, var(--tom) 48%, var(--court-navy-2));}
+  .mural-post-icone{background:color-mix(in srgb, var(--tom) 34%, var(--court-navy-2));border-color:color-mix(in srgb, var(--tom) 60%, var(--court-navy-2));}
+  .mural-post-rotulo{color:var(--tom);}
+  /* "Seu resumo": os quatro quadros na mesma cor, um tom de verde (pedido do usuário); só o número do dinheiro fica vermelho quando há algo a pagar */
+  .resumo-bloco{--tom:#2fd98a;background:color-mix(in srgb, var(--tom) 22%, var(--court-navy-2));
+    box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--tom) 45%, var(--court-navy-2)), inset 0 1px 0 rgba(255,255,255,.08), 0 var(--lip) 0 var(--lip-neutro);}
+  .resumo-bloco b{color:var(--tom);}
+  body.light-mode .mural-post-rotulo, body.light-mode .resumo-bloco b{color:color-mix(in srgb, var(--tom) 55%, #000);}
+  .mural-reacoes:not(.aberta) .mural-reacao.vazia:not(.minha){display:none;}
+  .mural-reacoes.aberta .mural-reagir{display:none;}
+  .mural-reagir{border-style:dashed;color:var(--muted);}
   .resumo-bloco:nth-child(2){animation-delay:.04s;} .resumo-bloco:nth-child(3){animation-delay:.08s;} .resumo-bloco:nth-child(4){animation-delay:.12s;}
   .pend-n{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;
     background:var(--ball-yellow);color:#111;font:700 11px 'Work Sans',sans-serif;letter-spacing:0;vertical-align:middle;}
@@ -3863,6 +3885,12 @@
         </p>
 
         <details class="dash-accordion" open>
+          <summary>28/12/2026 — v27.9: 🎨 Início mais leve e com cor por assunto (teste)</summary>
+          <div>
+            <p style="line-height:1.6;">Estamos testando um Início mais leve: cada quadro ganhou o degradê na cor do seu assunto (campeões em dourado, craque em verde, rivalidade em vermelho...), os atalhos abrem com os 3 principais (toque em <strong>Mais atalhos</strong> para ver o resto), o mural começa com 2 novidades e as reações mostram só as que já foram usadas (toque em <strong>🙂 reagir</strong> para escolher outra).</p>
+          </div>
+        </details>
+        <details class="dash-accordion">
           <summary>28/12/2026 — v27.8: 🕗 Mensalistas entram no check-in cada um no seu horário</summary>
           <div>
             <p style="line-height:1.6;">Ao abrir o check-in, os mensalistas em dia já aparecem com o check-in feito: quem é do <strong>1º horário</strong> no jogo que começa <strong>mais cedo</strong> e quem é do <strong>2º horário</strong> no <strong>mais tarde</strong>.</p>
@@ -4771,7 +4799,7 @@
   <footer class="app-footer">
     <div class="footer-line"><span class="footer-link-discreto" id="termos-link" role="button" tabindex="0">Termos de uso</span><span class="footer-sep" aria-hidden="true">·</span><span class="footer-link-discreto" id="report-bug-btn" role="button" tabindex="0">Enviar sugestão ou problema</span></div>
     <!-- data-versao: os apps instalados procuram o número de versão neste atributo do HTML publicado pra saber se há versão nova (checarVersaoNova) -->
-    <div class="footer-line footer-meta">© 2026 <a href="https://www.instagram.com/helenovilela/" target="_blank" rel="noopener noreferrer" class="footer-link">Heleno Vilela</a><span class="footer-sep" aria-hidden="true">·</span><span id="footer-versao" data-versao="Ver.: 27.8">v27.8</span><span class="footer-sep" aria-hidden="true">·</span><span id="visit-counter"></span></div>
+    <div class="footer-line footer-meta">© 2026 <a href="https://www.instagram.com/helenovilela/" target="_blank" rel="noopener noreferrer" class="footer-link">Heleno Vilela</a><span class="footer-sep" aria-hidden="true">·</span><span id="footer-versao" data-versao="Ver.: 27.9">v27.9</span><span class="footer-sep" aria-hidden="true">·</span><span id="visit-counter"></span></div>
   </footer>
 </div>
 
@@ -9692,20 +9720,23 @@ function renderPassosDoJogo(){
   if(caixa.innerHTML !== html) caixa.innerHTML = html;
 }
 document.getElementById('passos-jogo').addEventListener('click', (e)=>{ const b = e.target.closest('[data-passo]'); if(b) abrirTelaVia(b.dataset.passo); });
+var ATALHOS_TODOS = false; // teste do Saint Louiz (v27.9): o Início abre com 3 atalhos; "Mais atalhos" mostra o resto
 function renderAtalhosDoInicio(){
   const caixa = document.getElementById('inicio-atalhos');
   if(!caixa) return;
   const ctx = buscaContexto();
-  const fichas = BUSCA_SUGESTOES.map(id=> BUSCA_PERGUNTAS.find(p=> p.id === id)).filter(p=> p && buscaServe(p, ctx)).slice(0, 6);
+  const fichas = BUSCA_SUGESTOES.map(id=> BUSCA_PERGUNTAS.find(p=> p.id === id)).filter(p=> p && buscaServe(p, ctx)).slice(0, ATALHOS_TODOS ? 6 : 3);
   const html = `<p class="atalhos-titulo">Ir direto para</p><div class="atalhos-trilho">`
     + fichas.map(p=> `<button type="button" class="atalho" data-atalho="${p.id}" data-som="nav"><i class="ti ti-${p.ic}" aria-hidden="true"></i>${escapeHtml(p.rotulo)}</button>`).join('')
-    + `<button type="button" class="atalho" data-atalho="busca" data-som="nav"><i class="ti ti-search" aria-hidden="true"></i>Procurar outra coisa</button></div>`;
+    + (ATALHOS_TODOS ? `<button type="button" class="atalho" data-atalho="busca" data-som="nav"><i class="ti ti-search" aria-hidden="true"></i>Procurar outra coisa</button>` : '')
+    + `<button type="button" class="atalho" data-atalho="mais" data-som="nav" aria-expanded="${ATALHOS_TODOS ? 'true' : 'false'}"><i class="ti ti-${ATALHOS_TODOS ? 'chevron-up' : 'dots'}" aria-hidden="true"></i>${ATALHOS_TODOS ? 'Menos' : 'Mais atalhos'}</button></div>`;
   caixa.style.display = '';
   if(caixa.innerHTML !== html) caixa.innerHTML = html;
 }
 document.getElementById('inicio-atalhos').addEventListener('click', (e)=>{
   const b = e.target.closest('[data-atalho]');
   if(!b) return;
+  if(b.dataset.atalho === 'mais'){ ATALHOS_TODOS = !ATALHOS_TODOS; return renderAtalhosDoInicio(); }
   if(b.dataset.atalho === 'busca') return buscaAbrir();
   BUSCA_PERGUNTAS.find(p=> p.id === b.dataset.atalho)?.ir();
 });
@@ -18452,7 +18483,7 @@ function muralHaQuanto(dataIso, hojeIso){
 // </mural-puro>
 
 var MURAL_REACOES = ['🔥', '😂', '👏', '🏐'];
-var MURAL_MOSTRAR = 4; // quantos posts aparecem antes do "Ver mais"
+var MURAL_MOSTRAR = 2; // quantos posts aparecem antes do "Ver mais"
 /* v22.7: o mural compartilhado vem do servidor (bloco "mural" do GET: contagem das reações, fotos, enquetes, palpites).
    MURAL null = este grupo ainda não tem as tabelas: as reações voltam a ficar só no aparelho, como na primeira prévia.
    MEU_MURAL = o que é só da conta logada (ação meuMural): quais reações são minhas, meu voto em cada enquete, meus palpites. */
@@ -18546,7 +18577,9 @@ function muralPostHtml(p, minhas, hoje){
   }
   const meuPost = (p.tipo === 'foto' || p.tipo === 'enquete') && ((p.autorId && p.autorId === AUTH.jogadorId) || (AUTH.logado && (AUTH.perfil === 'organizador' || AUTH.perfil === 'admin')));
   const apagar = meuPost ? `<button type="button" class="mural-apagar" data-mural-apagar="${escapeHtml(p.id)}" aria-label="Apagar este post" title="Apagar este post">🗑️</button>` : '';
-  return `<article class="mural-post" style="--cor:${m.cor}">
+  // teste do Saint Louiz (v27.9): só as reações já usadas aparecem; "reagir" abre as outras
+  const reacoes = muralReacoesDe(p.id, minhas);
+  return `<article class="mural-post" data-tipo="${p.tipo}" style="--cor:${m.cor}">
     <div class="mural-post-cab">
       <div class="mural-post-icone" aria-hidden="true">${m.icone}</div>
       <div class="mural-post-quem"><div class="mural-post-rotulo">${m.rotulo}</div>
@@ -18556,7 +18589,7 @@ function muralPostHtml(p, minhas, hoje){
     <p class="mural-post-texto">${m.texto()}</p>
     ${imagem}${enquete}
     ${fotos ? `<div class="mural-fotos">${fotos}</div>` : ''}
-    <div class="mural-reacoes">${muralReacoesDe(p.id, minhas).map(r=> `<button type="button" class="mural-reacao${r.minha ? ' minha' : ''}" data-mural-post="${escapeHtml(p.id)}" data-mural-reacao="${r.e}" aria-pressed="${r.minha ? 'true' : 'false'}"><span>${r.e}</span>${r.n ? '<span>' + r.n + '</span>' : ''}</button>`).join('')}</div>
+    <div class="mural-reacoes">${reacoes.map(r=> `<button type="button" class="mural-reacao${r.minha ? ' minha' : ''}${r.n || r.minha ? '' : ' vazia'}" data-mural-post="${escapeHtml(p.id)}" data-mural-reacao="${r.e}" aria-pressed="${r.minha ? 'true' : 'false'}"><span>${r.e}</span>${r.n ? '<span>' + r.n + '</span>' : ''}</button>`).join('')}${reacoes.some(r=> !r.n && !r.minha) ? '<button type="button" class="mural-reacao mural-reagir" data-mural-reagir aria-label="Reagir a este post" title="Reagir">🙂 reagir</button>' : ''}</div>
   </article>`;
 }
 // 🔮 palpite: rodadas de hoje em diante que já têm os times e ainda não têm campeão
@@ -18658,6 +18691,8 @@ function muralAbrirNovaEnquete(){
   });
 }
 document.addEventListener('click', async (e)=>{
+  const reagir = e.target.closest('[data-mural-reagir]');
+  if(reagir){ reagir.closest('.mural-reacoes').classList.add('aberta'); return; } // mostra as reações que ainda ninguém usou
   const b = e.target.closest('[data-mural-reacao]');
   if(b){
     const id = b.dataset.muralPost, em = b.dataset.muralReacao;
@@ -18773,7 +18808,7 @@ function renderSocial27(){
         <span class="s27-meu-texto"><b>${meus.pontos}</b> ${meus.pontos === 1 ? 'ponto' : 'pontos'}${nv.faltam ? ` · faltam ${nv.faltam} pro ${nv.proximo}` : ' · nível máximo 👑'}</span>
         <div class="s27-barra" role="img" aria-label="${meus.pontos} de ${alvo} pontos"><i style="width:${alvo ? Math.min(100, Math.round(meus.pontos / alvo * 100)) : 0}%"></i></div>
       </div>` : '';
-    blocos.push(`<div class="mural-post" style="--cor:var(--ball-yellow)">
+    blocos.push(`<div class="mural-post" data-tipo="campeao" style="--cor:var(--ball-yellow)">
       <div class="s27-cab"><span class="s27-icone" aria-hidden="true">🏆</span><div><div class="mural-post-rotulo">Temporada ${temp.rotulo} ${temp.ano}</div>
         <div class="mural-post-quando">1 ponto por dia de jogo, 3 por título. A moldura do cartão zera a cada temporada.</div></div></div>
       ${meu}
